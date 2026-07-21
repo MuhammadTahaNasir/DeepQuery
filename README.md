@@ -32,22 +32,22 @@ Modern relational databases can execute a single logical data retrieval task usi
 ## 📸 Visual Tour
 
 <div align="center">
-  <img src="src/images/dashboard.png" alt="DeepQuery Dashboard" width="800"/>
+  <img src="./src/images/dashboard.png" alt="DeepQuery Dashboard" width="800"/>
   <p><i>Side-by-side Multi-Candidate SQL Evaluation Console</i></p>
 </div>
 
 <div align="center">
-  <img src="src/images/score-rings.png" alt="XAI Diagnostic Results" width="800"/>
+  <img src="./src/images/score-rings.png" alt="XAI Diagnostic Results" width="800"/>
   <p><i>Neural Network Performance Rankings with XAI Diagnostic Badges</i></p>
 </div>
 
 <div align="center">
-  <img src="src/images/data-visualization.png" alt="Data Visualization" width="800"/>
+  <img src="./src/images/data-visualization.png" alt="Data Visualization" width="800"/>
   <p><i>Comparative Execution Time & Estimated Cost Analytics</i></p>
 </div>
 
 <div align="center">
-  <img src="src/images/db-benchmarks.png" alt="Database Benchmarks" width="800"/>
+  <img src="./src/images/db-benchmarks.png" alt="Database Benchmarks" width="800"/>
   <p><i>3-Tier Progressive ER Benchmark Diagram</i></p>
 </div>
 
