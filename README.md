@@ -1,118 +1,145 @@
-# DeepQuery | AI SQL Intelligence & Recommendation Console
+<div align="center">
 
-> An Artificial Intelligence-driven database query optimization framework that predicts SQL execution efficiency, ranks candidate query formulations, and delivers Explainable AI (XAI) diagnostic insights using a 4-Layer Deep Artificial Neural Network (ANN) trained on structured relational benchmark data.
+# 🧠 DeepQuery
 
----
+**AI-Powered SQL Intelligence & Optimization Console**
 
-## 🌟 Executive Summary
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-blue?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![TensorFlow](https://img.shields.io/badge/TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
+[![Flask](https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
 
-Modern Relational Database Management Systems (RDBMS) can execute a single logical data retrieval task using multiple syntactically valid SQL query formulations. However, their execution efficiency varies significantly based on **CPU consumption, memory footprint, B-Tree index utilization, and execution plan cost**.
+_A deep learning framework that profiles SQL execution plans, predicting performance bottlenecks and ranking alternative query formulations without requiring expensive test executions._
 
-Traditional query optimization relies on static heuristic rules or database administrators' manual inspection. **DeepQuery** automates query recommendation by parsing SQL Abstract Syntax Trees (AST) and dynamic DBMS execution statistics into a **14-Dimensional Feature Vector Matrix**, which is evaluated by a trained **4-Layer Feedforward Multi-Layer Perceptron (MLP)**.
-
----
-
-## 🚀 Key Features
-
-- **Multi-Candidate Query Evaluation:** Input up to 8 candidate SQL formulations side-by-side to predict performance ranks before database execution.
-- **Explainable AI (XAI) Diagnostics:** Provides automated warning badges (e.g., scalar functions in WHERE clauses, wildcard `SELECT *` penalties, full table scans) and performance green flags (index scan utilization, low memory footprint).
-- **3-Tier Progressive Benchmark Suite:**
-  1. **Tier 1 (Synthetic Baseline):** Initial synthetic workload featuring 10,000 customers and 25,000 orders for feature validation.
-  2. **Tier 2 (DVD Rental Schema):** Normalized relational PostgreSQL sample database with 15 tables (`pagila.db`).
-  3. **Tier 3 (TPC-H Decision Support):** Industry-standard analytical decision support benchmark with 20,000+ orders and lineitems (`tpch.db`).
-- **Interactive AI SQL Intelligence Console:** Modern Light Theme developer dashboard featuring SVG circular score ring gauges, side-by-side performance bar charts, collapsible sidebar navigation, and floating toast notifications.
+</div>
 
 ---
 
-## 🧠 Neural Network Architecture
+> ⚠️ **Important Notice Regarding Model Weights & Data**  
+> Due to file size constraints, the **pre-trained neural network artifacts (`.keras`, `.pkl`)** and the **benchmark databases (`.db`)** have not been included in this public repository.
+>
+> If you need access to the pre-trained weights or the generated datasets to run the project locally, please reach out directly:  
+> 📧 **Contact:** [m.tahanasir.cs@gmail.com](mailto:m.tahanasir.cs@gmail.com)
 
-DeepQuery utilizes a **4-Layer Sequential Artificial Neural Network (ANN / MLP)** built with TensorFlow/Keras:
+---
 
-```
-Input (14-D Feature Vector)
+## ⚡ Overview
+
+Modern relational databases can execute a single logical data retrieval task using dozens of syntactically valid SQL formulations. However, their execution efficiency varies wildly based on CPU consumption, memory footprint, and execution plan cost.
+
+**DeepQuery** is an intelligence console that bridges the gap between machine learning and database engineering. By parsing SQL Abstract Syntax Trees (AST) and dynamic DBMS execution statistics, it extracts a **14-Dimensional Feature Vector**. This vector is evaluated by a trained **4-Layer Feedforward Multi-Layer Perceptron (MLP)** to predict the query's efficiency, saving database administrators hours of manual inspection.
+
+## 📸 Visual Tour
+
+<div align="center">
+  <img src="src/images/dashboard.png" alt="DeepQuery Dashboard" width="800"/>
+  <p><i>Side-by-side Multi-Candidate SQL Evaluation Console</i></p>
+</div>
+
+<div align="center">
+  <img src="src/images/score-rings.png" alt="XAI Diagnostic Results" width="800"/>
+  <p><i>Neural Network Performance Rankings with XAI Diagnostic Badges</i></p>
+</div>
+
+<div align="center">
+  <img src="src/images/data-visualization.png" alt="Data Visualization" width="800"/>
+  <p><i>Comparative Execution Time & Estimated Cost Analytics</i></p>
+</div>
+
+<div align="center">
+  <img src="src/images/db-benchmarks.png" alt="Database Benchmarks" width="800"/>
+  <p><i>3-Tier Progressive ER Benchmark Diagram</i></p>
+</div>
+
+## ✨ Key Features
+
+- 🔬 **Multi-Candidate Evaluation:** Input up to 8 candidate SQL formulations side-by-side to predict performance ranks _before_ execution.
+- 🧠 **Explainable AI (XAI) Diagnostics:** DeepQuery doesn't act as a black box. It automatically flags warnings (e.g., scalar functions bypassing indexes, `SELECT *` penalties) and highlights green flags (e.g., optimal index scan utilization).
+- 📈 **3-Tier Progressive Benchmark Suite:**
+  - **Tier 1:** Synthetic baseline (10,000 customers / 25,000 orders).
+  - **Tier 2:** DVD Rental Schema (15 normalized tables).
+  - **Tier 3:** TPC-H Decision Support (Industry standard analytical benchmark).
+- 🖥️ **Interactive Developer Dashboard:** A modern UI featuring SVG circular score ring gauges, comparative performance bar charts, and floating toast notifications.
+
+## 🏗️ Neural Network Architecture
+
+DeepQuery utilizes a **4-Layer Sequential Artificial Neural Network** engineered with Keras. It maps the extracted structural and heuristic query features to a normalized performance score ranging from `5.0` to `99.0`.
+
+```text
+Input: 14-Dimensional Feature Vector
   │
-  ├─► Layer 1: Dense(128, He Uniform Init, L2 Reg λ=0.001) + BatchNorm + ReLU + Dropout(0.3)
-  ├─► Layer 2: Dense(64, He Uniform Init, L2 Reg λ=0.001) + BatchNorm + ReLU + Dropout(0.2)
-  ├─► Layer 3: Dense(32, LeakyReLU α=0.1)
-  └─► Output Layer: Dense(1, Sigmoid) ──► y ∈ [5.0, 99.0] Predicted Performance Score
+  ├─► Layer 1: Dense (128 units) ─► BatchNorm ─► ReLU ─► Dropout (0.3)
+  ├─► Layer 2: Dense (64 units)  ─► BatchNorm ─► ReLU ─► Dropout (0.2)
+  ├─► Layer 3: Dense (32 units)  ─► LeakyReLU (α=0.1)
+  └─► Output Layer: Dense (1 unit) ─► Sigmoid Activation
 ```
 
-### Model Performance Metrics
-- **R² Accuracy Score:** `0.4256`
-- **Mean Absolute Error (MAE):** `0.1127`
-- **Root Mean Squared Error (RMSE):** `0.1659`
-- **Optimization:** Adam Optimizer (`lr = 0.001`), MSE Loss Function
+- **Performance:** `R² = 0.4256` | `MAE = 0.1127` | `RMSE = 0.1659`
+- **Optimization:** Adam Optimizer (`lr = 0.001`) with Mean Squared Error (MSE) Loss.
 
----
+## 🧮 14-Dimensional Feature Matrix
 
-## 📊 14-Dimensional Feature Matrix
+Every candidate SQL query is evaluated against these normalized metrics:
 
-Every candidate SQL query is transformed into a normalized 14-dimensional vector:
+| Feature Dimension      | Origin Source        | Preprocessing & Transformation     |
+| :--------------------- | :------------------- | :--------------------------------- |
+| `query_length`         | Textual AST          | $\log(1+x)$ + Z-Score Standardized |
+| `num_tables`           | SQL AST Parser       | Z-Score Standardized               |
+| `num_joins`            | SQL AST Parser       | Z-Score Standardized               |
+| `num_where_conditions` | SQL AST Parser       | Z-Score Standardized               |
+| `has_select_star`      | AST Payload Analyzer | Direct Penalty Flag                |
+| `func_in_where`        | AST Scalar Inspector | Direct Index Bypass Flag           |
+| `estimated_cost`       | EXPLAIN QUERY PLAN   | $\log(1+x)$ + Z-Score Standardized |
+| `index_scan_ratio`     | Plan Graph Analyzer  | Direct Pass-Through                |
+| `execution_time_ms`    | DBMS Profiler        | $\log(1+x)$ + Z-Score Standardized |
 
-| Feature Name | Feature Type | Engine Source | Preprocessing & Transformation |
-| :--- | :--- | :--- | :--- |
-| `query_length` | Numeric | Textual AST | $\log(1+x)$ + Z-Score Standardized |
-| `num_tables` | Integer | SQL AST Parser | Z-Score Standardized |
-| `num_joins` | Integer | SQL AST Parser | Z-Score Standardized |
-| `num_where_conditions` | Integer | SQL AST Parser | Z-Score Standardized |
-| `has_select_star` | Binary $[0,1]$ | AST Payload Analyzer | Direct Penalty Flag |
-| `func_in_where` | Binary $[0,1]$ | AST Scalar Inspector | Direct Index Bypass Flag |
-| `estimated_cost` | Numeric | EXPLAIN QUERY PLAN | $\log(1+x)$ + Z-Score Standardized |
-| `index_scan_ratio` | Numeric $[0,1]$ | Plan Graph Analyzer | Direct Pass-Through |
-| `execution_time_ms` | Numeric | DBMS Profiler Engine | $\log(1+x)$ + Z-Score Standardized |
-
----
+_(Remaining dimensions are derived structural features calculated during the AST token walk)._
 
 ## 💻 Installation & Quickstart
 
-### Prerequisites
-- Python 3.10+ (Tested on Python 3.13)
-- `pip` package manager
+_(Note: Ensure you have obtained the model weights and datasets from the author before running)._
 
-### 1. Clone & Install Dependencies
 ```bash
-git clone https://github.com/your-username/DeepQuery.git
+# 1. Clone the repository
+git clone https://github.com/MuhammadTahaNasir/DeepQuery.git
 cd DeepQuery
-pip install -r requirements.txt
-```
 
-### 2. Run Master Launcher
-Execute the unified master setup script:
-```bash
+# 2. Install dependencies
+pip install -r requirements.txt
+
+# 3. Launch the master environment
 python run_demo.py
 ```
-*`run_demo.py` automatically initializes the 3-tier benchmark databases, verifies dataset features, loads pre-trained model artifacts, and launches the Flask web server.*
 
-### 3. Access Web Dashboard
-Open your browser at:
-```
-http://127.0.0.1:5000
-```
+> `run_demo.py` automatically initializes the 3-tier benchmark databases, verifies dataset features, loads the pre-trained model artifacts, and serves the Flask web dashboard at `http://127.0.0.1:5000`.
 
----
+## 📂 System Architecture
 
-## 📂 Repository Structure
-
-```
-Project-DB/
-├── app.py                      # Flask REST API server (/api/analyze)
-├── run_demo.py                 # Master launcher script
-├── deepquery_model.keras       # Trained 4-Layer ANN Keras model artifact
-├── scaler.pkl                  # Fitted StandardScaler artifact
-├── requirements.txt            # Python dependencies
+```text
+DeepQuery/
+├── app.py                      Flask REST API server (/api/analyze)
+├── run_demo.py                 Master launcher orchestrator
+├── requirements.txt            Python dependencies
+│
 ├── src/
-│   ├── benchmark_db.py         # 3-tier database generator (Synthetic, Pagila, TPC-H)
-│   ├── dataset_generator.py   # AST feature extraction & dataset profiling
-│   └── train.py                # Keras 4-layer ANN model training script
+│   ├── benchmark_db.py         3-tier database initialization engine
+│   ├── dataset_generator.py    AST feature extraction & profiling
+│   ├── explainer.py            XAI diagnostics & heuristic rules engine
+│   ├── model.py                Keras Neural Network architecture definitions
+│   └── train.py                Model training and evaluation loop
+│
 ├── templates/
-│   └── index.html              # AI SQL Intelligence Console single-page web dashboard
-├── benchmark.db                # Tier 1: Synthetic baseline database
-├── pagila.db                   # Tier 2: Relational DVD rental database
-└── tpch.db                     # Tier 3: TPC-H analytical decision support database
+│   └── index.html              AI SQL Intelligence Console frontend
+│
+├── deepquery_model.keras       [NOT UPLOADED] 4-Layer ANN Keras model
+├── scaler.pkl                  [NOT UPLOADED] Fitted StandardScaler artifact
+├── benchmark.db                [NOT UPLOADED] Tier 1 database
+├── pagila.db                   [NOT UPLOADED] Tier 2 database
+└── tpch.db                     [NOT UPLOADED] Tier 3 database
 ```
 
 ---
 
-## 📜 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
+<div align="center">
+  <b>Developed by Muhammad Taha Nasir with ❣️</b><br>
+</div>

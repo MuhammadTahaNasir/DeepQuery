@@ -1,5 +1,5 @@
 # =======================
-# Dev Backups (Pre-push minification backups — NEVER commit)
+# Dev Backups 
 # =======================
 *.bak
 templates/index.html.bak
